@@ -2,10 +2,30 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>ইসলামী সম্মেলন ২০২৭ — ফটো কার্ড মেকার</title>
 <meta name="description" content="আপনার ছবি আপলোড করে এক ক্লিকে ইসলামী সম্মেলন ২০২৭ ফটো কার্ড তৈরি করুন">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕌</text></svg>">
+<!--
+  Critical inline CSS: guarantees correct sizing of the card/stage even if
+  style.css fails to load for any reason (wrong path, caching, offline).
+  This is what was broken before (page rendered at the image's native
+  2576px width on mobile) — this block alone fixes that.
+-->
+<style>
+  html{box-sizing:border-box}
+  *,*::before,*::after{box-sizing:inherit}
+  [hidden]{display:none !important}
+  body{margin:0}
+  .layout{max-width:900px;margin:0 auto;padding:0 14px}
+  .stage-col{width:100%;max-width:480px;margin:0 auto}
+  .stage-ratio{position:relative;width:100%;overflow:hidden;border-radius:20px}
+  .stage-ratio::before{content:"";display:block;padding-top:99.9612%}
+  .stage{position:absolute;inset:0;overflow:hidden}
+  .bg-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+  .photo-window{position:absolute;left:5.5124%;top:63.767%;width:32.8416%;height:32.8932%;border-radius:4.2%;overflow:hidden}
+  .user-photo{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,65 +33,85 @@
 </head>
 <body>
 
-<header class="topbar">
-  <h1>ফটো কার্ড মেকার</h1>
-  <p>ইসলামী সম্মেলন ২০২৭ — আপনার ছবি দিয়ে কার্ড বানান</p>
+<div class="ambient" aria-hidden="true">
+  <span class="blob blob-a"></span>
+  <span class="blob blob-b"></span>
+  <span class="blob blob-c"></span>
+</div>
+
+<header class="topbar glass">
+  <div class="topbar-inner">
+    <span class="topbar-icon" aria-hidden="true">🕌</span>
+    <div class="topbar-text">
+      <h1>ফটো কার্ড মেকার</h1>
+      <p>ইসলামী সম্মেলন ২০২৭ — আপনার ছবি দিয়ে কার্ড বানান</p>
+    </div>
+  </div>
 </header>
 
-<main class="wrap">
+<main class="layout">
 
-  <section class="stage-wrap">
-    <div id="stage" class="stage">
-      <img id="bgImg" class="bg-img" src="background.jpg" alt="ইসলামী সম্মেলন ২০২৭ কার্ড ডিজাইন" draggable="false">
+  <section class="stage-col">
+    <div class="stage-frame glass">
+      <div class="stage-ratio">
+        <div id="stage" class="stage">
+          <img id="bgImg" class="bg-img" src="background.jpg" alt="ইসলামী সম্মেলন ২০২৭ কার্ড ডিজাইন" draggable="false">
 
-      <div id="photoWindow" class="photo-window">
-        <img id="userPhoto" class="user-photo" alt="" draggable="false" hidden>
-        <button type="button" id="uploadPrompt" class="upload-prompt" aria-label="ছবি আপলোড করুন">
-          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"></rect><circle cx="9" cy="9.5" r="1.8"></circle><path d="M21 16.5l-5.5-5.3a1.8 1.8 0 0 0-2.5 0L4 20"></path></svg>
-          <span>এখানে ছবি<br>আপলোড করুন</span>
-        </button>
+          <div id="photoWindow" class="photo-window">
+            <img id="userPhoto" class="user-photo" alt="" draggable="false" hidden>
+            <button type="button" id="uploadPrompt" class="upload-prompt" aria-label="ছবি আপলোড করুন">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"></rect><circle cx="9" cy="9.5" r="1.8"></circle><path d="M21 16.5l-5.5-5.3a1.8 1.8 0 0 0-2.5 0L4 20"></path></svg>
+              <span>এখানে ছবি<br>আপলোড করুন</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div id="hint" class="hint">টিপ: আঙুল দিয়ে / মাউস দিয়ে ছবি টেনে জায়গামতো বসান, আর দুই আঙুল দিয়ে জুম করুন</div>
+    <p id="hint" class="hint">টিপ: ছবি টেনে জায়গামতো বসান, দুই আঙুল দিয়ে (বা মাউস হুইলে) জুম করুন</p>
   </section>
 
-  <section id="controls" class="controls" hidden>
-    <div class="control-row">
-      <label for="zoomRange" class="zoom-label">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M21 21l-4.3-4.3"></path></svg>
-        জুম
-      </label>
-      <button type="button" id="zoomOutBtn" class="icon-btn" aria-label="জুম আউট">−</button>
-      <input type="range" id="zoomRange" min="100" max="400" value="100" step="1">
-      <button type="button" id="zoomInBtn" class="icon-btn" aria-label="জুম ইন">+</button>
+  <section class="controls-col">
+
+    <div id="controls" class="controls glass" hidden>
+      <div class="control-row">
+        <span class="zoom-label">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+          জুম
+        </span>
+        <button type="button" id="zoomOutBtn" class="icon-btn" aria-label="জুম আউট">−</button>
+        <input type="range" id="zoomRange" min="100" max="400" value="100" step="1">
+        <button type="button" id="zoomInBtn" class="icon-btn" aria-label="জুম ইন">+</button>
+      </div>
+
+      <div class="control-row buttons-row">
+        <button type="button" id="resetBtn" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+          রিসেট
+        </button>
+        <button type="button" id="changeBtn" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"></rect><circle cx="9" cy="9.5" r="1.8"></circle><path d="M21 16.5l-5.5-5.3a1.8 1.8 0 0 0-2.5 0L4 20"></path></svg>
+          অন্য ছবি নিন
+        </button>
+      </div>
+
+      <button type="button" id="downloadBtn" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>
+        PNG ডাউনলোড করুন
+      </button>
+      <div id="exportStatus" class="export-status" aria-live="polite"></div>
     </div>
 
-    <div class="control-row buttons-row">
-      <button type="button" id="resetBtn" class="btn btn-secondary">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
-        রিসেট
-      </button>
-      <button type="button" id="changeBtn" class="btn btn-secondary">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"></rect><circle cx="9" cy="9.5" r="1.8"></circle><path d="M21 16.5l-5.5-5.3a1.8 1.8 0 0 0-2.5 0L4 20"></path></svg>
-        অন্য ছবি নিন
-      </button>
+    <div class="info-card glass">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <p>আপনার ছবি শুধু আপনার ব্রাউজারেই প্রসেস হয় — কোথাও আপলোড হয় না।</p>
     </div>
 
-    <button type="button" id="downloadBtn" class="btn btn-primary">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg>
-      PNG ডাউনলোড করুন
-    </button>
-    <div id="exportStatus" class="export-status" aria-live="polite"></div>
   </section>
-
-  <input type="file" id="fileInput" accept="image/*" hidden>
 
 </main>
 
-<footer class="footer">
-  <p>আপনার ছবি শুধু আপনার ব্রাউজারেই প্রসেস হয় — কোথাও আপলোড হয় না।</p>
-</footer>
+<input type="file" id="fileInput" accept="image/*" hidden>
 
 <!-- Hidden full-resolution canvas used only for the final PNG export -->
 <canvas id="exportCanvas" hidden></canvas>
